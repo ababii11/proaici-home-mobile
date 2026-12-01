@@ -312,23 +312,6 @@
     -->
   </section>
 
-  <!-- "Посмотри атмосферу": photos of real places from proaici.com. Videos are left out for now
-       (team decision: ProAici is not positioned as a social network yet). -->
-  <section class="section">
-    <div class="section-head"><h2>Посмотри атмосферу</h2><a class="see-all" href="https://proaici.com/venues">Все места<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
-    <p class="section-sub">Как выглядят места изнутри.</p>
-    <div class="clips-wrap">
-    <button class="clip-nav prev" id="clips-prev" type="button" aria-label="Предыдущее место" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-    <button class="clip-nav next" id="clips-next" type="button" aria-label="Следующее место"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-    <div class="rail clips" id="clips">
-      <a class="clip" href="https://proaici.com/venues/la-placinte"><img src="https://proaici.com/storage/803/conversions/caption-(2)-thumb.webp?v=1785790961" alt="La Plăcinte" loading="lazy"><span class="caption"><span><b>La Plăcinte</b><small>Кишинёв · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
-      <a class="clip" href="https://proaici.com/venues/escobar-rooftop"><img src="https://proaici.com/storage/869/conversions/caption-thumb.webp?v=1785790995" alt="Escobar Rooftop" loading="lazy"><span class="caption"><span><b>Escobar Rooftop</b><small>Кишинёв · Бар на крыше</small></span><span class="open-btn">Открыть</span></span></a>
-      <a class="clip" href="https://proaici.com/venues/julien-gastro-bistrot"><img src="https://proaici.com/storage/809/conversions/caption-thumb.webp?v=1785790964" alt="Julien Gastro Bistrot" loading="lazy"><span class="caption"><span><b>Julien Gastro Bistrot</b><small>Кишинёв · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
-      <a class="clip" href="https://proaici.com/venues/pegas-restaurant-terrace"><img src="https://proaici.com/storage/820/conversions/pegas-terrace-restaurant-(2)-thumb.webp?v=1785790971" alt="Pegas Restaurant &amp; Terrace" loading="lazy"><span class="caption"><span><b>Pegas Restaurant &amp; Terrace</b><small>Кишинёв · Терраса</small></span><span class="open-btn">Открыть</span></span></a>
-    </div>
-    </div>
-    <div class="dots" id="clip-dots" aria-label="Места"></div>
-  </section>
 
   <!-- Occasions -->
   <section class="section">
@@ -475,7 +458,6 @@
     cards.forEach(c => io.observe(c));
     setCurrent(0);
   }
-  carousel('clips', 'clip-dots', 'Место', { center: true, prev: 'clips-prev', next: 'clips-next' });
   carousel('picks', 'pick-dots', 'Место', { center: true, prev: 'picks-prev', next: 'picks-next' });
   // ---------- "Рядом с тобой": nearest real venues + map ----------
   (async function nearby() {
