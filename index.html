@@ -543,7 +543,10 @@
 
     let venues = [];
     try {
-      const { data } = await (await fetch(C.listingsUrl)).json();
+      // Live data from proaici.com; the API only answers known origins, so elsewhere (GitHub Pages) use the saved copy.
+      let data;
+      try { data = (await (await fetch(C.listingsUrl)).json()).data; }
+      catch (e) { data = (await (await fetch(C.listingsFallback)).json()).data; }
       const seen = new Set();
       venues = data
         .filter(v => C.nearbyCategories.includes(v.category && v.category.slug))
