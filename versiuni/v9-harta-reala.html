@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ProAici — Главная (мобильная версия)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#003333; --indigo-raised:#0F3F3F; --lime:#F0FF50; --cyan:#CAFFFE;
+    --ink:#101010; --grey:#5B6565; --grey-2:#8A9494; --line:#E3E6E5; --soft:#F3F7F7;
+    --open:#1E8A5A; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#E9EEEE;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
+  img{display:block;max-width:100%}
+  svg{flex-shrink:0}
+
+  /* phone canvas: 390px reference width, centered when viewed on desktop */
+  .page{max-width:430px;margin:0 auto;background:#fff;min-height:100vh;position:relative;overflow-x:hidden}
+
+  /* ---------- header ---------- */
+  .header{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .header .logo img{height:30px;width:auto}
+  .header-actions{display:flex;align-items:center;gap:18px}
+  .lang{height:43px;padding:0 13px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--indigo);border-radius:10px;font-weight:500;font-size:16px;color:var(--indigo)}
+  .burger{width:24px;height:24px;color:var(--indigo)}
+
+  /* ---------- hero ---------- */
+  .hero{margin:12px 12px 0;background:var(--indigo);border-radius:24px;padding:28px 18px 34px;color:#fff;position:relative;overflow:hidden}
+  .hero-swoosh{position:absolute;right:-6px;top:118px;width:170px;pointer-events:none}
+  .city-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--lime);font-weight:600;font-size:14px}
+  .hero h1{margin-top:18px;font-size:29px;line-height:1.15;font-weight:600;letter-spacing:-.02em;text-align:center}
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  /* one line on phones: scales down slightly on narrow screens (14px at 390px) */
+  .hero .lead{margin-top:10px;font-size:clamp(12px,3.6vw,14px);line-height:1.5;color:rgba(255,255,255,.85);text-align:center;white-space:nowrap;position:relative}
+  .search{position:relative;margin-top:20px;background:#fff;border-radius:16px;padding:0 6px 6px;color:var(--ink)}
+  .search-row{height:56px;display:flex;align-items:center;gap:14px;padding:0 14px}
+  .search-row + .search-row{border-top:1px solid #E0E2E1}
+  .search-row input{flex:1;border:0;outline:0;font:inherit;font-size:16px;color:var(--ink);background:none;min-width:0}
+  .search-row input::placeholder{color:var(--grey-2)}
+  .search-row .value{flex:1;font-size:16px;font-weight:500}
+  .search-row .muted{color:var(--grey-2)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:12px;width:100%}
+  .btn-lime{background:var(--lime);color:var(--indigo)}
+  .btn-indigo{background:var(--indigo);color:#fff}
+  .btn-white{background:#fff;color:var(--indigo)}
+  .search .btn{height:52px;font-size:17px;border:1px solid rgba(0,51,51,.55)}
+  .quick{display:flex;justify-content:center;gap:22px;margin:22px -18px 0;padding:0 18px;overflow-x:auto;scrollbar-width:none}
+  .quick::-webkit-scrollbar{display:none}
+  .quick a{flex-shrink:0;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;white-space:nowrap;padding-bottom:3px;border-bottom:2px solid rgba(255,255,255,.9)}
+  .quick a.active{color:var(--lime);border-color:var(--lime)}
+  .trust{margin-top:20px;display:grid;gap:10px;font-size:14px;color:rgba(255,255,255,.88)}
+  .trust li{list-style:none;display:flex;align-items:center;justify-content:center;gap:10px}
+  .featured{margin-top:16px;display:grid;grid-template-columns:111px 1fr;gap:17px;padding:11px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .featured-media{position:relative;height:199px;border-radius:12px;overflow:hidden}
+  .featured-media img{width:100%;height:100%;object-fit:cover}
+  .featured-body{display:flex;flex-direction:column;padding-top:4px}
+  .tag{align-self:flex-start;display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--lime);color:var(--indigo);font-weight:700;font-size:12px}
+  .featured h3{margin-top:10px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .featured .meta{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.75)}
+  .featured .rating{margin-top:6px;font-size:14px;font-weight:700;color:var(--lime)}
+  .featured .actions{margin-top:auto;display:grid;gap:6px}
+  .featured .btn{height:40px;font-size:15px;border-radius:8px}
+
+  /* ---------- sections ---------- */
+  .section{margin-top:56px}
+  .section-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:16px}
+  .section-head h2{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+  .see-all{display:inline-flex;align-items:center;gap:2px;min-height:44px;margin-right:-8px;padding:0 8px;font-size:14.5px;font-weight:600;color:var(--indigo);white-space:nowrap}
+  .section-sub{padding:0 16px;margin-top:2px;font-size:14px;color:var(--grey)}
+  .rail{display:flex;gap:12px;overflow-x:auto;padding:0 16px;margin-top:16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail > *{scroll-snap-align:start;flex-shrink:0}
+
+  /* clips */
+  /* one large clip per screen; the next one peeks ~46px so people know they can swipe */
+  .clips{scroll-padding:0 16px}
+  .clip{position:relative;width:calc(min(100vw,430px) - 74px);aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#24170F;color:#fff}
+  .clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .clip::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(180deg,rgba(20,12,8,0) 0%,rgba(20,12,8,.88) 70%)}
+  .clip .time{position:absolute;z-index:1;top:14px;left:14px;padding:5px 11px;border-radius:999px;background:rgba(20,14,10,.75);font-size:13px;font-weight:700}
+  .clip .play{position:absolute;z-index:1;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--indigo)}
+  .clip .caption{position:absolute;z-index:1;left:16px;right:16px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .clip .caption b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .clip .caption small{display:block;margin-top:4px;font-size:13.5px;color:rgba(255,255,255,.82)}
+  .clip .open-btn{flex-shrink:0;height:36px;padding:0 14px;display:flex;align-items:center;border-radius:10px;background:var(--lime);color:var(--indigo);font-size:14px;font-weight:700}
+  .clip.playing .play{opacity:0;transform:scale(.8)}
+  .clip .play{transition:opacity .25s,transform .25s}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .dots button{width:6px;height:6px;border-radius:999px;background:#CFD6D6;transition:width .2s,background .2s}
+  .dots button.active{width:20px;background:var(--indigo)}
+
+  /* occasions: all 6 visible at once, 2 columns, brand colours in a checkerboard */
+  .occ-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-top:16px}
+  .occ{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:118px;padding:14px;border-radius:18px;transition:transform .15s}
+  .occ:active{transform:scale(.97)}
+  .occ-ico{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px}
+  .occ-deco{position:absolute;right:-14px;bottom:-18px;width:96px;height:96px;opacity:.13;pointer-events:none}
+  .occ-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .occ-row b{font-size:14.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+  .occ-go{flex-shrink:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%}
+  .occ.lime{background:var(--lime);color:var(--indigo)}
+  .occ.lime .occ-ico{background:var(--indigo);color:var(--lime)}
+  .occ.lime .occ-go{background:rgba(0,51,51,.1)}
+  .occ.indigo{background:var(--indigo);color:#fff}
+  .occ.indigo .occ-ico{background:var(--lime);color:var(--indigo)}
+  .occ.indigo .occ-go{background:rgba(255,255,255,.14)}
+  .occ.indigo .occ-deco{color:var(--lime);opacity:.16}
+  .occ.cyan{background:var(--cyan);color:var(--indigo)}
+  .occ.cyan .occ-ico{background:#fff;color:var(--indigo)}
+  .occ.cyan .occ-go{background:rgba(0,51,51,.1)}
+
+  /* ProAici picks: one card + peek, like clips. Paid partners get a lime outline and a clear "Партнёр" label */
+  .picks{scroll-padding:0 16px}
+  .pick{width:calc(min(100vw,430px) - 74px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+  .pick.partner{border:2px solid var(--lime);box-shadow:0 0 0 1px rgba(0,51,51,.06)}
+  .pick-media{position:relative;height:190px;background:var(--soft)}
+  .pick-media > img{width:100%;height:100%;object-fit:cover}
+  .pick-media.logo{display:grid;place-items:center;background:linear-gradient(135deg,#F6F8F8,#E9F3F2)}
+  .pick-media.logo > img{width:92px;height:92px;border-radius:22px;object-fit:cover;box-shadow:0 6px 18px rgba(0,51,51,.12)}
+  .pick-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#fff;color:var(--indigo);font-size:12px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .chip.lime{background:var(--lime)}
+  .partner-label{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:var(--indigo);color:var(--lime);font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .pick-body{padding:14px 16px 16px}
+  .pick-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pick-title b{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rating{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .rating svg{color:#F5A623}
+  .rating small{font-weight:500;color:var(--grey-2)}
+  .pick .meta{margin-top:5px;font-size:13px;color:var(--grey)}
+  .open{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--open)}
+  .open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--open)}
+  .open.closed{color:var(--grey)}
+  .open.closed::before{background:#E5484D}
+  .open.closed b{color:#C9363B;font-weight:700}
+
+  /* nearby: live map (Google on proaici.com, OpenStreetMap preview elsewhere) + nearest real venues */
+  .map{position:relative;display:block;margin:16px 16px 0;height:230px;border-radius:20px;overflow:hidden;background:#DDE7E6}
+  .map-canvas{position:absolute;inset:0}
+  .map-open{position:absolute;z-index:500;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:#fff;color:var(--indigo);font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--indigo);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .pin i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--lime);transform:rotate(45deg);font:800 11px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;color:var(--indigo)}
+  .pin.small{width:22px;height:22px;opacity:.85}
+  .pin.small i{width:8px;height:8px}
+  .near-thumb{position:relative;display:block}
+  .near-num{position:absolute;top:-6px;left:-6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--indigo);color:var(--lime);font-size:11.5px;font-weight:800;border:2px solid #fff}
+  .pin.me{width:18px;height:18px;border-radius:50%;transform:none;background:#2F80ED;border:3px solid #fff;box-shadow:0 0 0 8px rgba(47,128,237,.22)}
+  .pin-label{padding:3px 8px;border-radius:8px;background:#fff;color:var(--indigo);font:700 11px/1.3 "Plus Jakarta Sans",sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .leaflet-tooltip.pin-tip{padding:0;border:0;background:none;box-shadow:none}
+  .leaflet-tooltip.pin-tip::before{display:none}
+  .near-list{display:grid;gap:10px;padding:0 16px;margin-top:12px}
+  .near{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .near img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--soft)}
+  .near b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .near .meta{display:block;margin-top:2px;font-size:13px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .near .dist{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--indigo)}
+  .near .btn{width:auto;height:36px;padding:0 12px;gap:6px;border-radius:10px;font-size:14px;font-weight:700}
+  .near.skeleton{height:86px;background:linear-gradient(90deg,#F2F5F5 25%,#E8EEEE 50%,#F2F5F5 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border:0}
+  @keyframes shimmer{to{background-position:-200% 0}}
+
+  /* gift */
+  .gift{margin:40px 12px 0;padding:24px 20px 22px;border:1px solid var(--line);border-radius:24px}
+  .badge{display:inline-flex;padding:6px 12px;border-radius:999px;background:var(--lime);color:var(--indigo);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .gift h3{margin-top:16px;font-size:28px;line-height:1.15;font-weight:500;letter-spacing:-.03em}
+  .gift .lead{margin-top:12px;font-size:16px;line-height:1.55;color:var(--grey)}
+  .ticket{position:relative;margin:24px 4px 0;padding:16px 18px 16px;background:var(--lime);border-radius:14px;transform:rotate(-2deg);color:var(--indigo)}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#fff}
+  .ticket::before{left:-11px}.ticket::after{right:-11px}
+  .ticket-shop{display:flex;align-items:center;gap:12px}
+  .ticket-shop img{width:37px;height:36px;border-radius:8px}
+  .ticket-shop b{display:block;font-size:14.5px;font-weight:700}
+  .ticket-shop span{display:block;font-size:13px}
+  .ticket h4{margin-top:12px;font-size:23px;font-weight:800;letter-spacing:-.01em}
+  .ticket hr{border:0;border-top:2px dashed rgba(0,51,51,.35);margin:10px 0 12px}
+  .ticket-code{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .ticket-code small{display:block;font-size:12px}
+  .ticket-code strong{display:block;font-size:20px;font-weight:800;letter-spacing:.08em}
+  .ticket-code p{text-align:right;font-size:12.5px;line-height:1.35}
+  .steps{margin-top:28px;display:grid;gap:10px}
+  .steps li{list-style:none;display:flex;align-items:center;gap:12px;font-size:16px}
+  .steps i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:var(--lime);font-style:normal;font-weight:700;font-size:14px}
+  .gift .btn{margin-top:16px;height:52px;font-size:17px;font-weight:600}
+  .gift .note{margin-top:14px;text-align:center;font-size:13px;color:var(--grey)}
+
+  /* business */
+  .biz{margin:40px 12px 0;padding:16px;display:grid;grid-template-columns:40px 1fr;gap:14px;background:#F3F7F8;border-radius:18px}
+  .biz-icon{width:40px;height:40px;border-radius:10px;background:var(--indigo);display:grid;place-items:center;color:var(--lime)}
+  .biz p{font-size:15px;line-height:1.45}
+  .biz a{display:inline-block;margin-top:14px;font-size:15.5px;font-weight:700;color:var(--indigo);border-bottom:2px solid var(--indigo)}
+
+  /* footer */
+  .footer{margin-top:48px;background:var(--indigo);color:#fff;padding:38px 20px 112px}
+  .footer .logo img{height:38px;width:auto;margin-left:-4px}
+  .footer .tagline{margin-top:22px;font-size:20px;font-weight:600}
+  .footer .tagline em{font-style:normal;color:var(--lime)}
+  .footer-cols{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;row-gap:28px;column-gap:16px}
+  .footer-cols h5{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+  .footer-cols ul{list-style:none;margin-top:12px;display:grid;gap:12px;font-size:15px;color:rgba(255,255,255,.92)}
+  .newsletter{margin-top:34px}
+  .newsletter b{font-size:16.5px;font-weight:700}
+  .newsletter input{display:block;width:100%;height:48px;margin-top:16px;padding:0 15px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;outline:0}
+  .newsletter input::placeholder{color:rgba(255,255,255,.45)}
+  .newsletter .btn{margin-top:10px;height:48px;border-radius:10px;font-size:17px}
+  .stores{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stores a{height:48px;padding:0 16px;display:flex;flex-direction:column;justify-content:center;border-radius:10px;background:#111;border:1px solid rgba(255,255,255,.15)}
+  .stores small{font-size:11px;color:rgba(255,255,255,.85)}
+  .stores b{font-size:17px;font-weight:700;line-height:1.1}
+  .copy{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:rgba(255,255,255,.8)}
+
+  /* bottom tab bar */
+  .tabbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;height:72px;padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;color:var(--indigo)}
+  .tabbar .ico{display:grid;place-items:center;width:44px;height:28px;border-radius:999px}
+  .tabbar a.active{font-weight:700}
+  .tabbar a.active .ico{background:var(--lime)}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="../config.js"></script>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <a class="logo" href="#" aria-label="ProAici — на главную"><img src="../assets/logo-fundal-deschis.svg" alt="ProAici"></a>
+    <div class="header-actions">
+      <button class="lang" aria-label="Сменить язык">RU
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg>
+      </button>
+      <button class="burger" aria-label="Меню"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <svg class="hero-swoosh" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M2 104C58 84 92 64 118 44c18-14 34-26 54-38" stroke="#F0FF50" stroke-width="14" stroke-linecap="round"/></svg>
+    <span class="city-pill">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Кишинёв
+    </span>
+    <h1>Твой город <em>ближе</em></h1>
+    <p class="lead">Любимые места Кишинёва — в коротких клипах</p>
+
+    <form class="search" onsubmit="return false">
+      <label class="search-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D8787" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" placeholder="Кафе, кухня или название" aria-label="Что ищете">
+      </label>
+      <button type="button" class="search-row" style="width:100%;text-align:left">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003333" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span class="value">Весь Кишинёв</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003333" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <button class="btn btn-lime" type="submit">Найти своё место</button>
+    </form>
+
+    <nav class="quick" aria-label="Быстрые категории">
+      <a href="#" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></svg>Рядом со мной</a>
+    </nav>
+
+    <ul class="trust">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F0FF50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Отзывы — только от гостей, которые были</li>
+    </ul>
+
+    <!-- Featured clip: hidden until the real video is filmed. Remove the comment markers to bring it back.
+    <article class="featured">
+      <div class="featured-media"><img src="../assets/clip-rooftop.jpg" alt="Клип: Rooftop 21"></div>
+      <div class="featured-body">
+        <span class="tag">Клип · 0:18</span>
+        <h3>Rooftop 21</h3>
+        <p class="meta">Центр · Бар на крыше · $$$</p>
+        <p class="rating">★ 4.7 · 650 м</p>
+        <div class="actions">
+          <a class="btn btn-lime" href="#">Забронировать</a>
+          <a class="btn btn-white" href="#">Открыть</a>
+        </div>
+      </div>
+    </article>
+    -->
+  </section>
+
+  <!-- Clips -->
+  <section class="section">
+    <div class="section-head"><h2>Посмотри атмосферу</h2><a class="see-all" href="#">Все клипы<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <p class="section-sub">Короткие видео изнутри — посмотри, прежде чем идти.</p>
+    <!-- Real clips from proaici.com (linked, not copied). The script plays a clip only while it is on screen,
+         muted, hides the play icon while playing and fills in the real duration. -->
+    <div class="rail clips" id="clips">
+      <a class="clip" href="https://proaici.com/"><video src="https://proaici.com/storage/clips/DhR4T9MaCJKLJzX9d8mJ2poZng0e51ZC1O3Hvnf8.mp4#t=0.1" muted playsinline loop preload="metadata" aria-label="Клип: La Plăcinte"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>La Plăcinte</b><small>Кишинёв · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
+      <a class="clip" href="https://proaici.com/"><video src="https://proaici.com/storage/clips/55LN64cYiLGGH8QdHdJ7aByTDpDxpErhskWfltif.mp4#t=0.1" muted playsinline loop preload="metadata" aria-label="Клип: Bora Bora Night Club"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>Bora Bora Night Club</b><small>Бары и клубы</small></span><span class="open-btn">Открыть</span></span></a>
+      <a class="clip" href="https://proaici.com/"><video src="https://proaici.com/storage/clips/KAGbRbbJhc9zzEJUW7pTcsLxCxZ9RcfXh9r8HCpc.mp4#t=0.1" poster="https://proaici.com/storage/clips/thumbs/KAGbRbbJhc9zzEJUW7pTcsLxCxZ9RcfXh9r8HCpc.webp" muted playsinline loop preload="metadata" aria-label="Клип: Bouillon Pigalle"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>Bouillon Pigalle</b><small>Париж · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
+      <a class="clip" href="https://proaici.com/"><video src="https://proaici.com/storage/clips/hqsVoozA0T2d4NflzBG8SxcJjmsWHzre1Lpv0htJ.mp4#t=0.1" muted playsinline loop preload="metadata" aria-label="Клип: Bistrot Paul Bert"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>Bistrot Paul Bert</b><small>Париж · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
+    </div>
+    <div class="dots" id="clip-dots" aria-label="Клипы"></div>
+  </section>
+
+  <!-- Occasions -->
+  <section class="section">
+    <div class="section-head"><h2>Куда пойдём сегодня?</h2></div>
+    <div class="occ-grid">
+      <a class="occ lime" href="#"><svg class="occ-deco" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></svg><span class="occ-ico"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></svg></span><span class="occ-row"><b>С друзьями</b><span class="occ-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></a>
+      <a class="occ indigo" href="#"><svg class="occ-deco" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8 2.8C20 15.1 12 20 12 20z"/></svg><span class="occ-ico"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8 2.8C20 15.1 12 20 12 20z"/></svg></span><span class="occ-row"><b>Свидание</b><span class="occ-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></a>
+      <a class="occ cyan" href="#"><svg class="occ-deco" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 4c-1.6 0-2.3 1.6-1.2 2.6M9 12h.01M15 12h.01M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/></svg><span class="occ-ico"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12.5" r="8.5"/><path d="M12 4c-1.6 0-2.3 1.6-1.2 2.6M9 12h.01M15 12h.01M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/></svg></span><span class="occ-row"><b>С детьми</b><span class="occ-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></a>
+      <a class="occ lime" href="#"><svg class="occ-deco" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 18 0zM12 11v8a2 2 0 0 1-4 0"/></svg><span class="occ-ico"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 0 1 18 0zM12 11v8a2 2 0 0 1-4 0"/></svg></span><span class="occ-row"><b>Терраса</b><span class="occ-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></a>
+      <a class="occ indigo" href="#"><svg class="occ-deco" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg><span class="occ-ico"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg></span><span class="occ-row"><b>Кофе и завтрак</b><span class="occ-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></a>
+      <a class="occ cyan" href="#"><svg class="occ-deco" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 11.8 8l4.7 1.8-4.7 1.8L10 16l-1.8-4.4L3.5 9.8 8.2 8zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9zM18 3v4M16 5h4"/></svg><span class="occ-ico"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 11.8 8l4.7 1.8-4.7 1.8L10 16l-1.8-4.4L3.5 9.8 8.2 8zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9zM18 3v4M16 5h4"/></svg></span><span class="occ-row"><b>Новое в городе</b><span class="occ-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span></a>
+    </div>
+  </section>
+
+  <!-- ProAici picks
+       Card types (examples for the team):
+       1) .pick.partner + photo   – paid placement with a real photo
+       2) .pick.partner + .logo   – paid placement that only has a logo: logo sits small on a neutral background
+       3) .pick (no partner)      – regular editorial pick; closed places go after open ones -->
+  <section class="section">
+    <div class="section-head"><h2>Выбор ProAici</h2><a class="see-all" href="#">Все места<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <div class="rail picks" id="picks">
+      <a class="pick partner" href="https://proaici.com/">
+        <div class="pick-media"><img src="https://proaici.com/storage/1120/conversions/location_image_1771505999253_d2vi2bx1bb-main-thumb.webp?v=1785791086" alt="NORI" loading="lazy">
+          <div class="pick-badges"><span class="chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>Есть клип</span></div>
+          <span class="partner-label" title="Платное размещение">Партнёр</span>
+        </div>
+        <div class="pick-body">
+          <div class="pick-title"><b>NORI</b></div>
+          <p class="meta">Орхей · Ресторан · $$</p>
+          <p class="open">Открыто до 23:00</p>
+        </div>
+      </a>
+      <a class="pick partner" href="https://proaici.com/">
+        <div class="pick-media logo"><img src="https://proaici.com/storage/1039/conversions/og-fb-img-md-thumb.webp?v=1785791049" alt="Логотип NOVA POST" loading="lazy">
+          <span class="partner-label" title="Платное размещение">Партнёр</span>
+        </div>
+        <div class="pick-body">
+          <div class="pick-title"><b>NOVA POST</b><span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9z"/></svg>5.0 <small>(1)</small></span></div>
+          <p class="meta">Кишинёв · Доставка и курьеры</p>
+          <p class="open closed"><b>Закрыто</b> · откроется в ср. в 08:00</p>
+        </div>
+      </a>
+      <a class="pick" href="https://proaici.com/">
+        <div class="pick-media"><img src="https://proaici.com/storage/883/conversions/images-(1)-thumb.webp?v=1785791002" alt="Fanconi Riviera" loading="lazy">
+          <div class="pick-badges"><span class="chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>Есть клип</span></div>
+        </div>
+        <div class="pick-body">
+          <div class="pick-title"><b>Fanconi Riviera</b><span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9z"/></svg>5.0 <small>(1)</small></span></div>
+          <p class="meta">Кишинёв · Бары и клубы</p>
+          <p class="open closed"><b>Закрыто</b> · откроется в ср. в 10:00</p>
+        </div>
+      </a>
+    </div>
+    <div class="dots" id="pick-dots" aria-label="Выбор ProAici"></div>
+  </section>
+
+  <!-- Nearby: real venues from proaici.com (/api/v1/listings-map), nearest to the user.
+       Settings (map key, demo location) live in config.js. -->
+  <section class="section">
+    <div class="section-head"><h2>Рядом с тобой</h2><a class="see-all" href="https://proaici.com/map">Карта<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <div class="map" id="near-map">
+      <div class="map-canvas" id="near-map-canvas" aria-label="Карта заведений рядом"></div>
+      <a class="map-open" href="https://proaici.com/map"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg>Открыть карту</a>
+    </div>
+    <div class="near-list" id="near-list">
+      <div class="near skeleton"></div><div class="near skeleton"></div><div class="near skeleton"></div>
+    </div>
+  </section>
+
+  <!-- Gift -->
+  <section class="gift">
+    <span class="badge">Только для зарегистрированных</span>
+    <h3>Подарок в каждом новом месте</h3>
+    <p class="lead">Впервые идёшь в заведение с ProAici — получи от него подарок к заказу: кофе, десерт или бокал вина.</p>
+    <div class="ticket">
+      <div class="ticket-shop"><img src="../assets/shop-cofetaria.jpg" alt=""><div><b>Cofetăria Albă</b><span>Чеканы · Десерты</span></div></div>
+      <h4>Десерт в подарок</h4>
+      <hr>
+      <div class="ticket-code">
+        <div><small>Ваш код</small><strong>PRO-7K42</strong></div>
+        <p>7 дней<br>к заказу от 150 лей</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><i>1</i>Зарегистрируйся</li>
+      <li><i>2</i>Нажми «Получить» у места</li>
+      <li><i>3</i>Покажи код при заказе</li>
+    </ol>
+    <a class="btn btn-indigo" href="#">Получить подарок</a>
+    <p class="note">Один подарок в каждом заведении · только к заказу</p>
+  </section>
+
+  <!-- Business -->
+  <section class="biz">
+    <div class="biz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9 5.5 4h13L20 9M4 9h16M4 9c0 1.7 1.3 2.5 2.7 2.5S9.3 10.7 9.3 9c0 1.7 1.3 2.5 2.7 2.5s2.7-.8 2.7-2.5c0 1.7 1.3 2.5 2.7 2.5S20 10.7 20 9M5 11.5V20h14v-8.5M10 20v-5h4v5"/></svg></div>
+    <div>
+      <p><b>Вы владелец заведения?</b> Подключите его к ProAici бесплатно до 31 января.</p>
+      <a href="#">Для бизнеса →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="logo" href="#"><img src="../assets/logo-fundal-inchis.svg" alt="ProAici"></a>
+    <p class="tagline">Твой город <em>ближе</em></p>
+    <div class="footer-cols">
+      <div><h5>Гостям</h5><ul><li><a href="#">Каталог</a></li><li><a href="#">Клипы</a></li><li><a href="#">Карта</a></li></ul></div>
+      <div><h5>Заведениям</h5><ul><li><a href="#">Для бизнеса</a></li><li><a href="#">Тарифы</a></li><li><a href="#">Вход</a></li></ul></div>
+      <div><h5>ProAici</h5><ul><li><a href="#">О нас</a></li><li><a href="#">Вопросы</a></li><li><a href="#">Контакты</a></li></ul></div>
+      <div><h5>Связь</h5><ul><li><a href="mailto:contact@proaici.com">contact@proaici.com</a></li><li><a href="tel:+37360205519">+373 60 205 519</a></li></ul></div>
+    </div>
+    <form class="newsletter" onsubmit="return false">
+      <b>Новые места Кишинёва — раз в неделю</b>
+      <input type="email" placeholder="Ваша почта" aria-label="Ваша почта">
+      <button class="btn btn-lime" type="submit">Подписаться</button>
+    </form>
+    <div class="stores">
+      <a href="#"><small>Скачать в</small><b>App Store</b></a>
+      <a href="#"><small>Скачать в</small><b>Google Play</b></a>
+    </div>
+    <p class="copy">© 2026 Pro Aici SRL</p>
+  </footer>
+
+  <!-- Bottom tab bar -->
+  <nav class="tabbar" aria-label="Основная навигация">
+    <a href="#" class="active"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></span>Главная</a>
+    <a href="#"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>Каталог</a>
+    <a href="#"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>Клипы</a>
+    <a href="#"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/></svg></span>Карта</a>
+    <a href="#"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>Профиль</a>
+  </nav>
+</div>
+<script>
+  // Carousels (clips, picks): dots follow the swipe, tapping a dot scrolls to that card,
+  // and (once real <video> clips exist) only the clip on screen plays, muted.
+  function carousel(railId, dotsId, label) {
+    const rail = document.getElementById(railId);
+    const dotsBox = document.getElementById(dotsId);
+    const cards = [...rail.children];
+    const dots = cards.map((card, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', label + ' ' + (i + 1));
+      b.onclick = () => rail.scrollTo({ left: card.offsetLeft - 16, behavior: 'smooth' });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        const i = cards.indexOf(e.target);
+        const video = e.target.querySelector('video');
+        if (e.isIntersecting) dots.forEach((d, j) => d.classList.toggle('active', j === i));
+        if (video) e.isIntersecting ? video.play().catch(() => {}) : video.pause();
+      }
+    }, { root: rail, threshold: 0.6 });
+    cards.forEach(c => io.observe(c));
+    dots[0].classList.add('active');
+  }
+  document.querySelectorAll('.clip video').forEach(v => {
+    const card = v.closest('.clip');
+    v.addEventListener('loadedmetadata', () => {
+      const t = Math.round(v.duration || 0);
+      card.querySelector('.time').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    });
+    v.addEventListener('playing', () => card.classList.add('playing'));
+    v.addEventListener('pause', () => card.classList.remove('playing'));
+  });
+  carousel('clips', 'clip-dots', 'Клип');
+  carousel('picks', 'pick-dots', 'Место');
+  // ---------- "Рядом с тобой": nearest real venues + map ----------
+  (async function nearby() {
+    const C = window.PROAICI_CONFIG;
+    const CAT = { restaurants: 'Ресторан', cafes: 'Кафе', 'bars-clubs': 'Бар' };
+    const list = document.getElementById('near-list');
+    const el = document.getElementById('near-map-canvas');
+    const dist = (a, b) => {
+      const R = 6371000, r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dn = r(b.lng - a.lng);
+      const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dn / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
+    };
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    let venues = [];
+    try {
+      const { data } = await (await fetch(C.listingsUrl)).json();
+      const seen = new Set();
+      venues = data
+        .filter(v => C.nearbyCategories.includes(v.category && v.category.slug))
+        .map(v => ({ ...v, pos: { lat: +v.latitude, lng: +v.longitude } }))
+        .map(v => ({ ...v, m: dist(C.here, v.pos) }))
+        .sort((a, b) => a.m - b.m)
+        .filter(v => !seen.has(v.slug) && seen.add(v.slug))
+        .slice(0, 6);
+    } catch (e) { console.warn('ProAici listings not available', e); }
+
+    // Pins 1-3 are numbered to match the list below; farther places get a plain pin.
+    const pinHtml = i => i < 3 ? '<div class="pin"><i>' + (i + 1) + '</i></div>' : '<div class="pin small"><i></i></div>';
+
+    // List: the 3 nearest places
+    list.innerHTML = venues.slice(0, 3).map(v => {
+      const meters = Math.round(v.m / 10) * 10, mins = Math.max(1, Math.ceil(v.m / 80));
+      const away = meters >= 1000 ? (meters / 1000).toFixed(1).replace('.', ',') + ' км' : meters + ' м';
+      const rating = v.rating > 0 ? ' · ★ ' + Number(v.rating).toFixed(1) : '';
+      const page = C.venueUrl(v.slug);
+      const route = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=' + v.pos.lat + ',' + v.pos.lng;
+      return '<article class="near">' +
+        '<a class="near-thumb" href="' + page + '"><img src="' + esc(v.thumb) + '" alt="" loading="lazy"><span class="near-num">' + (venues.indexOf(v) + 1) + '</span></a>' +
+        '<a href="' + page + '" style="min-width:0"><b>' + esc(v.name) + '</b>' +
+        '<span class="meta">' + (CAT[v.category.slug] || '') + rating + '</span>' +
+        '<span class="dist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m7 21 3-7 3 3v5M10 14l1-5 4 3 3 1M8 9l3-1"/></svg>' + away + ' · ' + mins + ' мин</span></a>' +
+        '<a class="btn btn-lime" href="' + route + '" target="_blank" rel="noopener">Маршрут</a>' +
+        '</article>';
+    }).join('') || '<p class="section-sub" style="padding:0">Не удалось загрузить заведения рядом.</p>';
+
+    // Map: Google (same style as proaici.com/map) when a key is allowed here; otherwise an OpenStreetMap preview.
+    // The map is a static preview (no dragging) so it never traps the page scroll; "Открыть карту" opens the full map.
+    let leafletStarted = false;
+    const useLeaflet = () => {
+      if (leafletStarted) return; leafletStarted = true;
+      const s = document.createElement('script');
+      s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      s.onload = () => {
+        el.innerHTML = '';
+        const map = L.map(el, { zoomControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, boxZoom: false, keyboard: false });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(map);
+        L.marker(C.here, { icon: L.divIcon({ className: '', html: '<div class="pin me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
+        venues.forEach((v, i) => {
+          L.marker(v.pos, { zIndexOffset: 100 - i, icon: L.divIcon({ className: '', html: pinHtml(i), iconSize: [30, 30], iconAnchor: [15, 30] }) }).addTo(map);
+        });
+        map.attributionControl.setPrefix(false);
+        map.fitBounds(L.latLngBounds([C.here].concat(venues.slice(0, 3).map(v => v.pos))).pad(0.6), { maxZoom: 17 });
+      };
+      document.head.appendChild(s);
+    };
+    if (!C.googleKey) return useLeaflet();
+
+    window.gm_authFailure = useLeaflet; // key not allowed on this domain
+    await new Promise(res => {
+      window.__pa_maps = res;
+      const s = document.createElement('script');
+      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + C.googleKey + '&v=weekly&loading=async&callback=__pa_maps&libraries=marker&language=ru&region=md';
+      s.onerror = () => { useLeaflet(); res(); };
+      document.head.appendChild(s);
+    });
+    if (leafletStarted || !window.google) return;
+    const { Map } = await google.maps.importLibrary('maps');
+    const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
+    const map = new Map(el, { center: C.here, zoom: 15, mapId: C.googleMapId, disableDefaultUI: true, gestureHandling: 'none', clickableIcons: false });
+    const node = h => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild; };
+    new AdvancedMarkerElement({ map, position: C.here, content: node('<div class="pin me"></div>') });
+    const bounds = new google.maps.LatLngBounds(C.here);
+    venues.forEach(v => {
+      new AdvancedMarkerElement({ map, position: v.pos, title: v.name, zIndex: 100 - venues.indexOf(v), content: node(pinHtml(venues.indexOf(v))) });
+      bounds.extend(v.pos);
+    });
+    map.fitBounds(bounds, 40);
+  })();
+
+</script>
+</body>
+</html>
