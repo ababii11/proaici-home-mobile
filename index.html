@@ -88,10 +88,10 @@
   .clip-nav:active{transform:scale(.92)}
   .clip-nav[disabled]{opacity:0;pointer-events:none}
   .clip-nav.prev{left:calc(var(--side) / 2 - 20px)}
-  .picks-wrap{position:relative}
-  .picks-wrap .clip-nav{top:111px}
-  .picks-wrap .clip-nav.prev{left:8px}
-  .picks-wrap .clip-nav.next{right:8px}
+  /* picks: one card at a time, centred; round arrows in the side margins separate the places (like the clips) */
+  .picks-wrap{position:relative;--side:56px;--cw:calc(min(100vw,430px) - 2 * var(--side))}
+  .picks-wrap .picks{gap:var(--side);padding:0 var(--side);scroll-padding:0}
+  .picks-wrap .picks > .pick{width:var(--cw);scroll-snap-align:center}
   .clip-nav.next{right:calc(var(--side) / 2 - 20px)}
   /* vertical 9:16 like the clips themselves, ~60% of the screen so the next clip clearly peeks in */
   .clip{position:relative;width:var(--cw);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#24170F;color:#fff}
@@ -156,7 +156,9 @@
   .open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--open)}
   .open.closed{color:var(--grey)}
   .open.closed::before{background:#E5484D}
+  .open.closed{flex-wrap:wrap;column-gap:6px;row-gap:0}
   .open.closed b{color:#C9363B;font-weight:700}
+  .open.closed span{white-space:nowrap}
 
   /* nearby: live map (Google on proaici.com, OpenStreetMap preview elsewhere) + nearest real venues */
   .map{position:relative;display:block;margin:16px 16px 0;height:230px;border-radius:20px;overflow:hidden;background:#DDE7E6}
@@ -374,7 +376,7 @@
         <div class="pick-body">
           <div class="pick-title"><b>NOVA POST</b><span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9z"/></svg>5.0 <small>(1)</small></span></div>
           <p class="meta">Кишинёв · Доставка и курьеры</p>
-          <p class="open closed"><b>Закрыто</b> · откроется в ср. в 08:00</p>
+          <p class="open closed"><b>Закрыто</b><span>· откроется в ср. 08:00</span></p>
         </div>
       </a>
       <a class="pick" href="https://proaici.com/venues/fanconi-riviera">
@@ -384,7 +386,7 @@
         <div class="pick-body">
           <div class="pick-title"><b>Fanconi Riviera</b><span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9z"/></svg>5.0 <small>(1)</small></span></div>
           <p class="meta">Кишинёв · Бары и клубы</p>
-          <p class="open closed"><b>Закрыто</b> · откроется в ср. в 10:00</p>
+          <p class="open closed"><b>Закрыто</b><span>· откроется в ср. 10:00</span></p>
         </div>
       </a>
     </div>
@@ -535,7 +537,7 @@
     v.addEventListener('pause', () => card.classList.remove('playing'));
   });
   carousel('clips', 'clip-dots', 'Клип', { center: true, prev: 'clips-prev', next: 'clips-next' });
-  carousel('picks', 'pick-dots', 'Место', { prev: 'picks-prev', next: 'picks-next' });
+  carousel('picks', 'pick-dots', 'Место', { center: true, prev: 'picks-prev', next: 'picks-next' });
   // ---------- "Рядом с тобой": nearest real venues + map ----------
   (async function nearby() {
     const C = window.PROAICI_CONFIG;

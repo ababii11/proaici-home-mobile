@@ -16,7 +16,7 @@ Prototipul paginii principale ProAici pentru mobil, făcut după macheta marketo
 7. Blocul pentru business și footer-ul cu informațiile de pe site
 
 ## Versiunile de pe parcurs
-Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v16-spatii-sageti.html` este ultima versiune salvată.
+Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v17-alegerea-cate-un-card.html` este ultima versiune salvată.
 Exemplu: https://ababii11.github.io/proaici-home-mobile/versiuni/v1-dupa-PDF.html
 
 ## De știut
