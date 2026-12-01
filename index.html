@@ -89,7 +89,12 @@
   .clip-nav[disabled]{opacity:0;pointer-events:none}
   .clip-nav.prev{left:calc(var(--side) / 2 - 20px)}
   /* picks: one card at a time, centred; round arrows in the side margins separate the places (like the clips) */
-  .picks-wrap{position:relative;--side:56px;--cw:calc(min(100vw,430px) - 2 * var(--side))}
+  .picks-wrap{position:relative;--side:42px;--cw:calc(min(100vw,430px) - 2 * var(--side))}
+  .picks-wrap .clip-nav{width:32px;height:32px;margin-top:-16px}
+  .picks-wrap .clip-nav svg{width:16px;height:16px}
+  .picks-wrap .clip-nav.prev{left:calc(var(--side) / 2 - 16px)}
+  .picks-wrap .clip-nav.next{right:calc(var(--side) / 2 - 16px)}
+  .picks-wrap .pick-media{height:205px}
   .picks-wrap .picks{gap:var(--side);padding:0 var(--side);scroll-padding:0}
   .picks-wrap .picks > .pick{width:var(--cw);scroll-snap-align:center}
   .clip-nav.next{right:calc(var(--side) / 2 - 20px)}
