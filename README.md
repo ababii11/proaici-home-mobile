@@ -15,7 +15,7 @@ Prototipul paginii principale ProAici pentru mobil, ajustat după feedback-ul ec
 6. Blocul pentru business; jos rămâne doar bara de navigare (fără footer)
 
 ## Versiunile de pe parcurs
-Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v21-alegerea-sus.html` este ultima versiune salvată.
+Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v22-cadou-fara-cod.html` este ultima versiune salvată.
 Exemplu: https://ababii11.github.io/proaici-home-mobile/versiuni/v1-dupa-PDF.html
 
 ## De știut
