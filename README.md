@@ -7,15 +7,16 @@ Pe calculator: deschide linkul în Chrome, apasă `F12` → iconița de telefon 
 ## Ce vedeți
 Prototipul paginii principale ProAici pentru mobil, ajustat după feedback-ul echipei:
 
-1. Hero: titlu, căutare, „Рядом со мной”
-2. „Выбор ProAici” — exemple de carduri: partener cu poză, partener cu logo, local obișnuit închis
+1. Banner principal: titlu, căutare, „Рядом со мной”
+2. „Посмотри атмосферу” — poze reale ale localurilor
 3. „Куда пойдём сегодня?” — 6 ocazii, compacte
-4. „Рядом с тобой” — localuri reale din apropiere, cu hartă și „Маршрут”
-5. Blocul cu cadou pentru localurile-partener (scurtat)
-6. Blocul pentru business; jos rămâne doar bara de navigare (fără footer)
+4. „Выбор ProAici” — exemple de carduri: partener cu poză, partener cu logo, local obișnuit închis
+5. „Рядом с тобой” — localuri reale din apropiere, cu hartă și „Маршрут”
+6. Blocul cu cadou pentru localurile-partener, pe fundal verde deschis
+7. Jos: doar bara de navigare (fără footer)
 
 ## Versiunile de pe parcurs
-Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v22-cadou-fara-cod.html` este ultima versiune salvată.
+Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v23-runda3-echipa.html` este ultima versiune salvată.
 Exemplu: https://ababii11.github.io/proaici-home-mobile/versiuni/v1-dupa-PDF.html
 
 ## De știut
