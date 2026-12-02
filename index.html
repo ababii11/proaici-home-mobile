@@ -184,15 +184,17 @@
   .gift h3{position:relative;margin-top:14px;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
   .gift h3 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime) 58%);padding:0 2px}
   .gift .lead{position:relative;margin-top:6px;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.8)}
-  .ticket{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px;margin:18px 2px 0;padding:12px 16px;background:var(--lime);border-radius:14px;transform:rotate(-1.5deg);color:var(--indigo);box-shadow:0 6px 16px rgba(0,51,51,.12)}
-  .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--gift-bg)}
-  .ticket::before{left:-9px}.ticket::after{right:-9px}
-  .ticket img{width:44px;height:44px;border-radius:10px;object-fit:cover}
-  .ticket b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ticket span{display:block;margin-top:1px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ticket-code{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:2px dashed rgba(0,51,51,.35)}
-  .ticket-code small{font-size:12px;line-height:1.3;font-weight:600;opacity:.8;min-width:0}
-  .ticket-code strong{font-size:17px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+  /* coupon in the style of the original mockup: shop row, big title, perforation line, one short hint */
+  .ticket{position:relative;margin:18px 4px 0;padding:14px 18px 14px;background:var(--lime);border-radius:16px;transform:rotate(-1.5deg);color:var(--indigo);box-shadow:0 6px 16px rgba(0,51,51,.12)}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:103px;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--gift-bg)}
+  .ticket::before{left:-10px}.ticket::after{right:-10px}
+  .ticket-shop{display:flex;align-items:center;gap:10px}
+  .ticket-shop img{width:36px;height:36px;border-radius:9px;object-fit:cover}
+  .ticket-shop b{display:block;font-size:14px;font-weight:700}
+  .ticket-shop span{display:block;font-size:12px;opacity:.8}
+  .ticket h4{margin-top:10px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+  .ticket hr{border:0;border-top:2px dashed rgba(0,51,51,.35);margin:14px -4px 10px}
+  .ticket p{font-size:13px;font-weight:600;opacity:.85}
   .how{position:relative;margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12.5px;color:rgba(255,255,255,.75)}
   .how svg{color:var(--lime)}
   .gift .btn-soft{background:#fff;color:var(--indigo);border:1.5px solid rgba(0,51,51,.18);box-shadow:0 2px 8px rgba(0,51,51,.06)}
@@ -406,8 +408,10 @@
     <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-1.5-3-5-4-5.5-1.8C6 9 9 9 12 9zm0 0c1.5-3 5-4 5.5-1.8C18 9 15 9 12 9z"/></svg>Для новых пользователей</span>
     <h3>Подарок при первом визите <em>в&nbsp;заведения‑партнёры</em></h3>
     <div class="ticket" aria-label="Пример подарка">
-      <img src="https://proaici.com/storage/803/conversions/caption-(2)-thumb.webp?v=1785790961" alt="" loading="lazy">
-      <div style="min-width:0"><b>Десерт в подарок</b><span>La Plăcinte · Кишинёв</span></div>
+      <div class="ticket-shop"><img src="https://proaici.com/storage/803/conversions/caption-(2)-thumb.webp?v=1785790961" alt="" loading="lazy"><div><b>La Plăcinte</b><span>Кишинёв · Ресторан</span></div></div>
+      <h4>Десерт в подарок</h4>
+      <hr>
+      <p>Покажи код при заказе</p>
     </div>
     <a class="btn btn-soft" href="https://proaici.com/register">Получить подарок</a>
   </section>
