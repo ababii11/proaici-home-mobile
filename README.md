@@ -16,7 +16,7 @@ Prototipul paginii principale ProAici pentru mobil, ajustat după feedback-ul ec
 7. Jos: doar bara de navigare (fără footer)
 
 ## Versiunile de pe parcurs
-Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v25-cadou-buton-lime.html` este ultima versiune salvată.
+Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v24-clipuri-inapoi.html` este ultima versiune salvată (varianta cu butonul Lime: v25).
 Exemplu: https://ababii11.github.io/proaici-home-mobile/versiuni/v1-dupa-PDF.html
 
 ## De știut
