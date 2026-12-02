@@ -15,9 +15,12 @@ Prototipul paginii principale ProAici pentru mobil, ajustat după feedback-ul ec
 6. Blocul cu cadou pentru localurile-partener, pe fundal verde deschis
 7. Jos: doar bara de navigare (fără footer)
 
-## Versiunile de pe parcurs
-Pentru comparație: `versiuni/v1-dupa-PDF.html` este macheta inițială, iar `versiuni/v24-clipuri-inapoi.html` este ultima versiune salvată (varianta cu butonul Lime: v25).
-Exemplu: https://ababii11.github.io/proaici-home-mobile/versiuni/v1-dupa-PDF.html
+## Versiunile vechi
+- `versiuni/v1-macheta-PDF.html` — macheta inițială, după PDF-ul marketologului
+- `versiuni/trimisa-echipei-1.html` — prima versiune trimisă echipei
+- `versiuni/trimisa-echipei-2.html` — versiunea după primul feedback (fără clipuri și fără footer)
+
+Exemplu: https://ababii11.github.io/proaici-home-mobile/versiuni/v1-macheta-PDF.html
 
 ## De știut
 - Textele sunt în rusă, ca în machetă. Meniul ☰, butonul „RU” și alegerea orașului încă nu funcționează.
