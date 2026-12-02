@@ -81,11 +81,7 @@
   /* clips */
   /* one large clip per screen; the next one peeks ~46px so people know they can swipe */
   /* one clip at a time (marketing request): centred, the next one stays off-screen; round arrows + dots show there is more */
-  .clips-wrap{position:relative;--side:42px;--cw:calc(min(100vw,430px) - 2 * var(--side))}
-  .clips-wrap .clip-nav{width:32px;height:32px;margin-top:-16px}
-  .clips-wrap .clip-nav svg{width:16px;height:16px}
-  .clips-wrap .clip-nav.prev{left:calc(var(--side) / 2 - 16px)}
-  .clips-wrap .clip-nav.next{right:calc(var(--side) / 2 - 16px)}
+  .clips-wrap{position:relative;--cw:calc(min(100vw,430px) * .6);--side:calc((min(100vw,430px) - var(--cw)) / 2)}
   .clips{gap:var(--side);padding:0 var(--side)}
   .clips > .clip{scroll-snap-align:center}
   .clip-nav{position:absolute;z-index:2;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--indigo);border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,51,51,.14);transition:opacity .2s,transform .15s}
@@ -103,7 +99,7 @@
   .picks-wrap .picks > .pick{width:var(--cw);scroll-snap-align:center}
   .clip-nav.next{right:calc(var(--side) / 2 - 20px)}
   /* vertical 9:16 like the clips themselves, ~60% of the screen so the next clip clearly peeks in */
-  .clip{position:relative;width:var(--cw);aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#24170F;color:#fff}
+  .clip{position:relative;width:var(--cw);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#24170F;color:#fff}
   .clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .clip::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,rgba(20,12,8,0) 0%,rgba(20,12,8,.85) 75%)}
   .clip .time{position:absolute;z-index:1;top:10px;left:10px;padding:4px 9px;border-radius:999px;background:rgba(20,14,10,.7);font-size:12px;font-weight:700}
@@ -199,6 +195,7 @@
   .ticket-code strong{font-size:17px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
   .how{position:relative;margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12.5px;color:rgba(255,255,255,.75)}
   .how svg{color:var(--lime)}
+  .gift .btn-soft{background:#fff;color:var(--indigo);border:1.5px solid rgba(0,51,51,.18);box-shadow:0 2px 8px rgba(0,51,51,.06)}
   .gift .btn{position:relative;margin-top:14px;height:50px;font-size:16px;font-weight:700}
   .gift .note{position:relative;margin-top:10px;text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
 
@@ -313,22 +310,23 @@
   </section>
 
 
-  <!-- "Посмотри атмосферу": photos of real places from proaici.com. Videos are left out for now
-       (team decision: ProAici is not positioned as a social network yet). -->
+  <!-- Clips -->
   <section class="section">
-    <div class="section-head"><h2>Посмотри атмосферу</h2><a class="see-all" href="https://proaici.com/venues">Все места<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
-    <p class="section-sub">Как выглядят места изнутри.</p>
+    <div class="section-head"><h2>Посмотри атмосферу</h2><a class="see-all" href="https://proaici.com/clips">Все клипы<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <p class="section-sub">Короткие видео прямо из заведений.</p>
+    <!-- Real clips from proaici.com (linked, not copied). The script plays a clip only while it is on screen,
+         muted, hides the play icon while playing and fills in the real duration. -->
     <div class="clips-wrap">
-    <button class="clip-nav prev" id="clips-prev" type="button" aria-label="Предыдущее место" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-    <button class="clip-nav next" id="clips-next" type="button" aria-label="Следующее место"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button class="clip-nav prev" id="clips-prev" type="button" aria-label="Предыдущий клип" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button class="clip-nav next" id="clips-next" type="button" aria-label="Следующий клип"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <div class="rail clips" id="clips">
-      <a class="clip" href="https://proaici.com/venues/la-placinte"><img src="https://proaici.com/storage/803/conversions/caption-(2)-thumb.webp?v=1785790961" alt="La Plăcinte" loading="lazy"><span class="caption"><span><b>La Plăcinte</b><small>Кишинёв · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
-      <a class="clip" href="https://proaici.com/venues/escobar-rooftop"><img src="https://proaici.com/storage/869/conversions/caption-thumb.webp?v=1785790995" alt="Escobar Rooftop" loading="lazy"><span class="caption"><span><b>Escobar Rooftop</b><small>Кишинёв · Бар на крыше</small></span><span class="open-btn">Открыть</span></span></a>
-      <a class="clip" href="https://proaici.com/venues/julien-gastro-bistrot"><img src="https://proaici.com/storage/809/conversions/caption-thumb.webp?v=1785790964" alt="Julien Gastro Bistrot" loading="lazy"><span class="caption"><span><b>Julien Gastro Bistrot</b><small>Кишинёв · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
-      <a class="clip" href="https://proaici.com/venues/pegas-restaurant-terrace"><img src="https://proaici.com/storage/820/conversions/pegas-terrace-restaurant-(2)-thumb.webp?v=1785790971" alt="Pegas Restaurant &amp; Terrace" loading="lazy"><span class="caption"><span><b>Pegas Restaurant &amp; Terrace</b><small>Кишинёв · Терраса</small></span><span class="open-btn">Открыть</span></span></a>
+      <a class="clip" href="https://proaici.com/clips"><video src="https://proaici.com/storage/clips/DhR4T9MaCJKLJzX9d8mJ2poZng0e51ZC1O3Hvnf8.mp4#t=0.1" muted playsinline loop preload="metadata" aria-label="Клип: La Plăcinte"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>La Plăcinte</b><small>Кишинёв · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
+      <a class="clip" href="https://proaici.com/clips"><video src="https://proaici.com/storage/clips/55LN64cYiLGGH8QdHdJ7aByTDpDxpErhskWfltif.mp4#t=0.1" muted playsinline loop preload="metadata" aria-label="Клип: Bora Bora Night Club"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>Bora Bora Night Club</b><small>Бары и клубы</small></span><span class="open-btn">Открыть</span></span></a>
+      <a class="clip" href="https://proaici.com/clips"><video src="https://proaici.com/storage/clips/KAGbRbbJhc9zzEJUW7pTcsLxCxZ9RcfXh9r8HCpc.mp4#t=0.1" poster="https://proaici.com/storage/clips/thumbs/KAGbRbbJhc9zzEJUW7pTcsLxCxZ9RcfXh9r8HCpc.webp" muted playsinline loop preload="metadata" aria-label="Клип: Bouillon Pigalle"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>Bouillon Pigalle</b><small>Париж · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
+      <a class="clip" href="https://proaici.com/clips"><video src="https://proaici.com/storage/clips/hqsVoozA0T2d4NflzBG8SxcJjmsWHzre1Lpv0htJ.mp4#t=0.1" muted playsinline loop preload="metadata" aria-label="Клип: Bistrot Paul Bert"></video><span class="time">0:00</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="caption"><span><b>Bistrot Paul Bert</b><small>Париж · Ресторан</small></span><span class="open-btn">Открыть</span></span></a>
     </div>
     </div>
-    <div class="dots" id="clip-dots" aria-label="Места"></div>
+    <div class="dots" id="clip-dots" aria-label="Клипы"></div>
   </section>
 
   <!-- Occasions -->
@@ -411,7 +409,7 @@
       <img src="https://proaici.com/storage/803/conversions/caption-(2)-thumb.webp?v=1785790961" alt="" loading="lazy">
       <div style="min-width:0"><b>Десерт в подарок</b><span>La Plăcinte · Кишинёв</span></div>
     </div>
-    <a class="btn btn-indigo" href="https://proaici.com/register">Получить подарок</a>
+    <a class="btn btn-soft" href="https://proaici.com/register">Получить подарок</a>
   </section>
 
 
@@ -467,7 +465,16 @@
     cards.forEach(c => io.observe(c));
     setCurrent(0);
   }
-  carousel('clips', 'clip-dots', 'Место', { center: true, prev: 'clips-prev', next: 'clips-next' });
+  document.querySelectorAll('.clip video').forEach(v => {
+    const card = v.closest('.clip');
+    v.addEventListener('loadedmetadata', () => {
+      const t = Math.round(v.duration || 0);
+      card.querySelector('.time').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+    });
+    v.addEventListener('playing', () => card.classList.add('playing'));
+    v.addEventListener('pause', () => card.classList.remove('playing'));
+  });
+  carousel('clips', 'clip-dots', 'Клип', { center: true, prev: 'clips-prev', next: 'clips-next' });
   carousel('picks', 'pick-dots', 'Место', { center: true, prev: 'picks-prev', next: 'picks-next' });
   // ---------- "Рядом с тобой": nearest real venues + map ----------
   (async function nearby() {
