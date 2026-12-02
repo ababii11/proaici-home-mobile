@@ -11,7 +11,7 @@
   :root{
     --indigo:#003333; --indigo-raised:#0F3F3F; --lime:#F0FF50; --cyan:#CAFFFE;
     --ink:#101010; --grey:#5B6565; --grey-2:#8A9494; --line:#E3E6E5; --soft:#F3F7F7;
-    --open:#1E8A5A; --radius:16px;
+    --open:#1E8A5A; --green:#1E8A5A; --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -122,7 +122,7 @@
   .occ-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px;margin-top:14px}
   .occ{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 10px;border-radius:14px;background:var(--soft);color:var(--indigo);transition:transform .15s,background .15s}
   .occ:active{transform:scale(.97);background:#E9F0F0}
-  .occ-ico{flex-shrink:0;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--lime);color:var(--indigo)}
+  .occ-ico{flex-shrink:0;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff}
   .occ b{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.25}
   .occ > svg{flex-shrink:0;color:var(--grey-2)}
 
@@ -173,6 +173,7 @@
   .near b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .near .meta{display:block;margin-top:2px;font-size:13px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .near .dist{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--indigo)}
+  .near .btn-green{background:var(--green);color:#fff}
   .near .btn{width:auto;height:36px;padding:0 12px;gap:6px;border-radius:10px;font-size:14px;font-weight:700}
   .near.skeleton{height:86px;background:linear-gradient(90deg,#F2F5F5 25%,#E8EEEE 50%,#F2F5F5 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border:0}
   @keyframes shimmer{to{background-position:-200% 0}}
@@ -182,7 +183,7 @@
   .gift::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:none;pointer-events:none}
   .badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 11px;border-radius:999px;background:var(--lime);color:var(--indigo);font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
   .gift h3{position:relative;margin-top:14px;font-size:22px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
-  .gift h3 em{font-style:normal;background:linear-gradient(transparent 58%,var(--lime) 58%);padding:0 2px}
+  .gift h3 em{font-style:normal}
   .gift .lead{position:relative;margin-top:6px;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.8)}
   /* coupon in the style of the original mockup: shop row, big title, perforation line, one short hint */
   .ticket{position:relative;margin:18px 4px 0;padding:14px 18px 14px;background:var(--lime);border-radius:16px;transform:rotate(-1.5deg);color:var(--indigo);box-shadow:0 6px 16px rgba(0,51,51,.12)}
@@ -520,7 +521,7 @@
         '<a href="' + page + '" style="min-width:0"><b>' + esc(v.name) + '</b>' +
         '<span class="meta">' + (CAT[v.category.slug] || '') + rating + '</span>' +
         '<span class="dist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m7 21 3-7 3 3v5M10 14l1-5 4 3 3 1M8 9l3-1"/></svg>' + away + ' · ' + mins + ' мин</span></a>' +
-        '<a class="btn btn-lime" href="' + route + '" target="_blank" rel="noopener">Маршрут</a>' +
+        '<a class="btn btn-green" href="' + route + '" target="_blank" rel="noopener">Маршрут</a>' +
         '</article>';
     }).join('') || '<p class="section-sub" style="padding:0">Не удалось загрузить заведения рядом.</p>';
 
