@@ -28,9 +28,7 @@
   .header{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
   .header .logo img{height:30px;width:auto}
   .header-actions{display:flex;align-items:center;gap:clamp(6px,2vw,10px)}
-  .hbtn{display:grid;place-items:center;width:43px;height:43px;border:1.5px solid var(--indigo);border-radius:10px;color:var(--indigo)}
-  .hbtn-add{background:var(--indigo);color:var(--lime)}
-  @media (max-width:360px){.header .logo img{height:24px}.hbtn{width:34px;height:34px}.lang{padding:0 8px;height:34px;gap:5px}}
+  @media (max-width:360px){.header .logo img{height:24px}.lang{padding:0 8px;height:34px;gap:5px}}
   .lang{height:43px;padding:0 13px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--indigo);border-radius:10px;font-weight:500;font-size:16px;color:var(--indigo)}
   .burger{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;color:var(--indigo)}
 
@@ -249,6 +247,15 @@
   .tabbar .ico{display:grid;place-items:center;width:44px;height:28px;border-radius:999px}
   .tabbar a.active{font-weight:700}
   .tabbar a.active .ico{background:var(--lime)}
+  .burger .ic-x{display:none}.burger[aria-expanded=true] .ic-x{display:block}.burger[aria-expanded=true] .ic-m{display:none}
+  .menu-bg{position:fixed;inset:64px 0 0;z-index:25;background:rgba(0,51,51,.35)}
+  .menu{position:fixed;z-index:26;top:64px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;max-height:calc(100vh - 64px);overflow:auto;background:#fff;padding:4px 16px 20px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,51,51,.14)}
+  .menu[hidden],.menu-bg[hidden]{display:none}
+  .mlink{display:flex;align-items:center;justify-content:space-between;height:52px;font-size:17px;font-weight:600;color:var(--indigo);border-bottom:1px solid var(--line)}
+  .mlink svg{color:var(--grey-2)}
+  .menu-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .mbtn{height:46px;display:grid;place-items:center;padding:0 8px;text-align:center;border:1.5px solid var(--indigo);border-radius:10px;font-size:15px;font-weight:600;line-height:1.15;color:var(--indigo)}
+  .mbtn-fill{background:var(--indigo);color:var(--lime)}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="config.js?v=2"></script>
@@ -260,25 +267,37 @@
   <header class="header">
     <a class="logo" href="https://proaici.com/" aria-label="ProAici — на главную"><img src="assets/logo-fundal-deschis.svg" alt="ProAici"></a>
     <div class="header-actions">
-      <a class="hbtn" href="https://proaici.com/login" aria-label="Кабинет заведения" title="Кабинет заведения"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
-      <a class="hbtn hbtn-add" href="business/" aria-label="Подключить заведение" title="Подключить заведение"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></a>
       <button class="lang" aria-label="Сменить язык">RU
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg>
       </button>
-      <button class="burger" aria-label="Меню"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu"><svg class="ic-m" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
+
+  <!-- Burger menu: the login/register buttons live here, so the header keeps only logo, language and menu -->
+  <div class="menu-bg" id="menu-bg" hidden></div>
+  <nav class="menu" id="menu" aria-label="Главное меню" hidden>
+    <a class="mlink" href="https://proaici.com/venues">Каталог<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mlink" href="https://proaici.com/clips">Клипы<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mlink" href="https://proaici.com/map">Карта<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mlink" href="business/">Для бизнеса<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="mlink" href="https://proaici.com/about">О нас<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <div class="menu-btns">
+      <a class="mbtn" href="https://proaici.com/login">Войти</a>
+      <a class="mbtn mbtn-fill" href="https://proaici.com/register">Регистрация</a>
+    </div>
+  </nav>
 
   <!-- Hero -->
   <section class="hero">
     <svg class="hero-swoosh" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M2 104C58 84 92 64 118 44c18-14 34-26 54-38" stroke="#F0FF50" stroke-width="14" stroke-linecap="round"/></svg>
     <h1>Твой город <em>ближе</em></h1>
-    <p class="lead">Любимые места Кишинёва - в коротких клипах</p>
+    <p class="lead">Загляни в любое место ещё до того, как пойти</p>
 
     <form class="search" action="https://proaici.com/search" method="get">
       <label class="search-row">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7D8787" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" name="q" placeholder="Кафе, кухня или название" aria-label="Что ищете">
+        <input type="search" name="q" placeholder="Место, услуга или название" aria-label="Что ищете">
       </label>
       <button type="button" class="search-row" style="width:100%;text-align:left">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003333" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
@@ -353,7 +372,7 @@
        2) .pick.partner + .logo   – paid placement that only has a logo: logo sits small on a neutral background
        3) .pick (no partner)      – regular editorial pick; closed places go after open ones -->
   <section class="section">
-    <div class="section-head"><h2>Выбор ProAici</h2><a class="see-all" href="https://proaici.com/venues">Все места<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <div class="section-head"><h2>Выбор ProAici</h2><a class="see-all" href="https://proaici.com/venues">Смотреть все<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div>
     <div class="picks-wrap">
     <button class="clip-nav prev" id="picks-prev" type="button" aria-label="Предыдущее место" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
     <button class="clip-nav next" id="picks-next" type="button" aria-label="Следующее место"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -408,8 +427,8 @@
   <!-- Gift (marketing idea, not live yet: no venue has joined the programme).
        Example venue: La Plăcinte from proaici.com. For logged-in users this block would show their real codes. -->
   <section class="gift" id="gift">
-    <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-1.5-3-5-4-5.5-1.8C6 9 9 9 12 9zm0 0c1.5-3 5-4 5.5-1.8C18 9 15 9 12 9z"/></svg>Для новых пользователей</span>
-    <h3>Подарок при первом визите <em>в&nbsp;заведения‑партнёры</em></h3>
+    <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-1.5-3-5-4-5.5-1.8C6 9 9 9 12 9zm0 0c1.5-3 5-4 5.5-1.8C18 9 15 9 12 9z"/></svg>Бонус после регистрации</span>
+    <h3>Подарок в каждом <em>новом месте</em></h3>
     <div class="ticket" aria-label="Пример подарка">
       <div class="ticket-shop"><img src="https://proaici.com/storage/803/conversions/caption-(2)-thumb.webp?v=1785790961" alt="" loading="lazy"><div><b>La Plăcinte</b><span>Кишинёв · Ресторан</span></div></div>
       <h4>Десерт в подарок</h4>
@@ -431,6 +450,15 @@
   </nav>
 </div>
 <script>
+// Burger menu
+(() => {
+  const b = document.getElementById('burger'), m = document.getElementById('menu'), bg = document.getElementById('menu-bg');
+  const set = open => { b.setAttribute('aria-expanded', open); m.hidden = bg.hidden = !open; };
+  b.onclick = () => set(m.hidden);
+  bg.onclick = () => set(false);
+  m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
   // Carousels (clips, picks): dots follow the swipe, tapping a dot scrolls to that card,
   // and (once real <video> clips exist) only the clip on screen plays, muted.
   function carousel(railId, dotsId, label, opts = {}) {
