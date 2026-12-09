@@ -34,7 +34,7 @@
 
   /* ---------- hero ---------- */
   .hero{margin:12px 12px 0;background:var(--indigo);border-radius:24px;padding:28px 18px 34px;color:#fff;position:relative;overflow:hidden}
-  .hero-swoosh{position:absolute;right:-6px;top:118px;width:170px;pointer-events:none}
+  .hero-swoosh{position:absolute;left:-8px;right:-8px;top:118px;width:calc(100% + 16px);height:110px;pointer-events:none}
   .city-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px 7px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--lime);font-weight:600;font-size:14px}
   .hero h1{margin-top:4px;font-size:29px;line-height:1.15;font-weight:600;letter-spacing:-.02em;text-align:center}
   .hero h1 em{font-style:normal;color:var(--lime)}
@@ -124,7 +124,7 @@
   .occ-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px;margin-top:14px}
   .occ{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 10px;border-radius:14px;background:var(--soft);color:var(--indigo);transition:transform .15s,background .15s}
   .occ:active{transform:scale(.97);background:#E9F0F0}
-  .occ-ico{flex-shrink:0;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--green);color:var(--lime)}
+  .occ-ico{flex-shrink:0;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--indigo);color:var(--lime)}
   .occ b{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.25}
   .occ > svg{flex-shrink:0;color:var(--grey-2)}
 
@@ -175,7 +175,7 @@
   .near b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .near .meta{display:block;margin-top:2px;font-size:13px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .near .dist{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--indigo)}
-  .near .btn-green{background:var(--green);color:var(--lime)}
+  .near .btn-green{background:var(--indigo);color:var(--lime)}
   .near .btn{width:auto;height:36px;padding:0 12px;gap:6px;border-radius:10px;font-size:14px;font-weight:700}
   .near.skeleton{height:86px;background:linear-gradient(90deg,#F2F5F5 25%,#E8EEEE 50%,#F2F5F5 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border:0}
   @keyframes shimmer{to{background-position:-200% 0}}
@@ -257,6 +257,11 @@
   .menu-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
   .mbtn{height:46px;display:grid;place-items:center;padding:0 8px;text-align:center;border:1.5px solid var(--indigo);border-radius:10px;font-size:15px;font-weight:600;line-height:1.15;color:var(--indigo)}
   .mbtn-fill{background:var(--indigo);color:#fff}
+  /* Logged-in state. Demo: add ?user to the URL. On the real site the class comes from the session. */
+  body:not(.user) .user-only,body.user .guest-only{display:none!important}
+  .hgift{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;color:var(--indigo)}
+  .hgift-ico{position:relative;display:grid;place-items:center;height:24px}
+  .hgift b{position:absolute;top:-7px;right:-12px;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border-radius:999px;background:var(--lime);border:1.5px solid var(--indigo);font-size:11px;font-weight:700}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="config.js?v=2"></script>
@@ -268,6 +273,7 @@
   <header class="header">
     <a class="logo" href="https://proaici.com/" aria-label="ProAici — на главную"><img src="assets/logo-fundal-deschis.svg" alt="ProAici"></a>
     <div class="header-actions">
+      <a class="hgift user-only" href="#gift" aria-label="Подарки: 2"><span class="hgift-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-1.5-3-5-4-5.5-1.8C6 9 9 9 12 9zm0 0c1.5-3 5-4 5.5-1.8C18 9 15 9 12 9z"/></svg><b>2</b></span>Подарки</a>
       <button class="lang" aria-label="Сменить язык">RU
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z"/></svg>
       </button>
@@ -282,16 +288,20 @@
     <a class="mlink" href="https://proaici.com/clips">Клипы<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <a class="mlink" href="https://proaici.com/map">Карта<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <a class="mlink" href="business/">Для бизнеса<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-    <a class="mlink" href="https://proaici.com/about">О нас<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
-    <div class="menu-btns">
+    <a class="mlink" href="about/">О нас<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <div class="menu-btns guest-only">
       <a class="mbtn" href="https://proaici.com/login">Войти</a>
       <a class="mbtn mbtn-fill" href="https://proaici.com/register">Регистрация</a>
+    </div>
+    <div class="menu-btns user-only">
+      <a class="mbtn" href="https://proaici.com/profile">Профиль</a>
+      <a class="mbtn" href="https://proaici.com/logout">Выйти</a>
     </div>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
-    <svg class="hero-swoosh" viewBox="0 0 170 110" fill="none" aria-hidden="true"><path d="M2 104C58 84 92 64 118 44c18-14 34-26 54-38" stroke="#F0FF50" stroke-width="14" stroke-linecap="round"/></svg>
+    <svg class="hero-swoosh" viewBox="0 0 400 110" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 92C70 108 150 104 220 72S330 14 400 6" stroke="#F0FF50" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
     <h1>Твой город <em>ближе</em></h1>
     <p class="lead">Загляни в любое место ещё до того, как пойти</p>
 
@@ -452,6 +462,8 @@
   </nav>
 </div>
 <script>
+// Demo of the logged-in state: open the page with ?user
+if (new URLSearchParams(location.search).has('user')) document.body.classList.add('user');
 // Burger menu
 (() => {
   const b = document.getElementById('burger'), m = document.getElementById('menu'), bg = document.getElementById('menu-bg');
