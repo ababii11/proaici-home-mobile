@@ -246,8 +246,6 @@
   .tabbar{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;height:72px;padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line)}
   .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;color:var(--indigo)}
   .tabbar .ico{display:grid;place-items:center;width:44px;height:28px;border-radius:999px}
-  .tabbar a.active{font-weight:700}
-  .tabbar a.active .ico{background:var(--lime)}
   .burger .ic-x{display:none}.burger[aria-expanded=true] .ic-x{display:block}.burger[aria-expanded=true] .ic-m{display:none}
   .menu-bg{position:fixed;inset:64px 0 0;z-index:25;background:rgba(0,51,51,.35)}
   .menu{position:fixed;z-index:26;top:64px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;max-height:calc(100vh - 64px);overflow:auto;background:#fff;padding:4px 16px 20px;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,51,51,.14)}
@@ -262,6 +260,8 @@
   .hgift{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;color:var(--indigo)}
   .hgift-ico{position:relative;display:grid;place-items:center;height:24px}
   .hgift b{position:absolute;top:-7px;right:-12px;min-width:19px;height:19px;padding:0 4px;display:grid;place-items:center;border-radius:999px;background:var(--lime);border:1.5px solid var(--indigo);font-size:11px;font-weight:700}
+  .tabbar a.active,.tabbar a:active{font-weight:700}
+  .tabbar a.active .ico,.tabbar a:active .ico{background:var(--lime)}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="config.js?v=2"></script>
@@ -464,6 +464,10 @@
 <script>
 // Demo of the logged-in state: open the page with ?user
 if (new URLSearchParams(location.search).has('user')) document.body.classList.add('user');
+// Tab bar: the tapped tab lights up right away (lime pill), before the next page opens
+document.querySelectorAll('.tabbar a').forEach(a => a.addEventListener('click', () => {
+  document.querySelectorAll('.tabbar a').forEach(x => x.classList.toggle('active', x === a));
+}));
 // Burger menu
 (() => {
   const b = document.getElementById('burger'), m = document.getElementById('menu'), bg = document.getElementById('menu-bg');
